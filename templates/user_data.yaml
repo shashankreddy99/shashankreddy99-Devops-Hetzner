@@ -1,0 +1,31 @@
+#cloud-config
+users:
+  - name: shashank
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    groups: sudo
+    ssh_authorized_keys:
+      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDIM8kPF48bFRY0msThuh3YRxmFfo6r9DKYlTSdUiLeIzOm4DvyU8t6Or2H8yCR7HutHery9E7l76nklnJTcodyRY5s9Xw7u97/VqD9VT+MePdxLy41Ar5V7IeA04McdN6JkAU0rSBbMSzTtMBXIBdVnTPJC6d60jrt8PI1I22ZI86LxJJHtnion5ephI2dUOK3IogUFKt+XnCdQ5yVxC8fi9oV27ek28oSYAWoO7KJCV9yRsxYMq7KoCxKIm3nKhBd7PuT+G31D1EtGLPv7TAAynmYAGvWlt79gxegnx5J7eFE6wJY08H3b4wm6mQpjVZkQlw6k3KUckBwnyYzJUrHYJt8HX1l+NZlR/nnHhcccaiMARav4MoBN0+4WukkLY7LcCmTCbiUzx3heXEOa96hAbG7JU5yLJw11s12XtH3Sj1LGumhpNgeXqnbzT7A27Z9yAZ9G+LJldm9c1PHHRqPsqqmwGZMZ1X/bpmNOQcH88bSxeQ1DbdfvP/lRTOz6E0yfNj3f/LAyGtQrdUHpTEKQCGO9eDqT3FA+MGzx3QdpNBS4MFsX0HoS4aKI39mhq4q1IYBVP6+P2kX71j1ao5UTuZFbudMOTNcR0JMJzmlcMQwfpOdKgsG0UahO+8yXA+iXD/rd7xekkStJ6mNHX+KryrWS9Ix6s2GXzsUnk3zSw== k.shashankreddy1998@gmail.com
+ssh_pwauth: false
+disable_root: true
+
+packages:
+  - apt-transport-https
+  - ca-certificates
+  - curl
+  - gnupg
+  - lsb-release
+
+runcmd:
+  - curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+  - echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+  - sudo apt-get update
+  - sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+  - sudo usermod -aG docker shashank
+  - curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+  - sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+  - curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
+  - curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+  - unzip awscliv2.zip
+  - sudo ./aws/install
+  - rm -rf awscliv2.zip aws/
+  - lsblk  

@@ -1,0 +1,10 @@
+{
+  "archives": {
+    "windows_386": {
+      "hashes": [
+        "h1:BmSjQztSpLpjyqfl2KEelpmR000gJPxjEtsJ441hwbU="
+      ],
+      "url": "terraform-provider-hcloud_1.60.1_windows_386.zip"
+    }
+  }
+}
