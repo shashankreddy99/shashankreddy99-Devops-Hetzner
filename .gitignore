@@ -1,4 +1,5 @@
 registry.terraform.io/
-secret.auto.tfvars
+*.tfvars
 registry.terraform.io/
 secret.auto.tfvars
+.terraform*

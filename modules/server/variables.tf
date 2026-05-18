@@ -1,6 +1,6 @@
 variable "name" {
- # default = "new-server"
-  default = "worker_node_599"
+  # default = "new-server"
+  default = "server"
 }
 
 variable "image" {
@@ -21,7 +21,7 @@ variable "ssh_keys" {
 }
 
 #variable "user_data_file" {
- # default = "templates/user_data.yaml"
+# default = "templates/user_data.yaml"
 #}
 
 variable "user_data_file" {
@@ -30,7 +30,7 @@ variable "user_data_file" {
 }
 
 #variable "firewall_ids" {
- # type = list(string)
+# type = list(string)
 #}
 
 
