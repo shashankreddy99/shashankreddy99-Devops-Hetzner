@@ -2,9 +2,9 @@
 module "my_firewall" {
   source = "./modules/firewall"
   #firewall_ids = [hcloud_firewall.this.id]
-  firewall_ids = [module.my_firewall.firewall_id]
-  
-  name   = "my-firewall"
+  #firewall_ids = [module.my_firewall.firewall_id]
+
+  name = "my-firewall"
   rules = [
     {
       direction  = "in"
@@ -28,7 +28,7 @@ module "server" {
   image        = var.image
   server_type  = var.server_type
   location     = var.location
-  ssh_keys     = ["shashank-runner-key"] 
+  ssh_keys     = ["shashank-runner-key"]
   firewall_ids = [module.my_firewall.firewall_id]
   #firewall_ids = [module.my_firewall.this_id]
   user_data_file = "templates/user_data.yaml"

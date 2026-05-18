@@ -10,7 +10,8 @@ variable "rules" {
 }
 
 
-variable "firewall_ids" {
-  type        = list(number)
-  description = "List of firewall IDs to attach to the server"
-}
+#variable "firewall_ids" {
+ # type        = list(number)
+  #description = "List of firewall IDs to attach to the server"
+#}
+

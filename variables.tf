@@ -30,15 +30,15 @@ variable "user_data_file" {
 }
 
 #variable "user_data_file" {
- # description = "Path to the user_data template file"
-  #type        = string
+# description = "Path to the user_data template file"
+#type        = string
 #}
 
 #variable "firewall_ids" {
- # type = list(number)
+# type = list(number)
 #}
 
 
-output "firewall_id" {
-  value = hcloud_firewall.this.id
-}
+#output "firewall_id" {
+# value = hcloud_firewall.this.id
+#}

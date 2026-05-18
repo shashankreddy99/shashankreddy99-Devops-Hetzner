@@ -1,5 +1,6 @@
 variable "name" {
-  default = "new-server"
+ # default = "new-server"
+  default = "worker_node_599"
 }
 
 variable "image" {
